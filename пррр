@@ -1,0 +1,31 @@
+def is_leap_year(year: int) -> bool:
+    
+    if year % 400 == 0:
+        return True
+    elif year % 100 == 0:
+        return False
+    elif year % 4 == 0:
+        return True
+    else:
+        return False
+
+
+def main():
+    while True:
+        try:
+            year = int(input("Введіть рік (0 - вихід): "))
+            if year == 0:
+                print("Вихід з програми.")
+                break
+
+            if is_leap_year(year):
+                print(f"✅ {year} рік — високосний!\n")
+            else:
+                print(f"❌ {year} рік — НЕ високосний.\n")
+
+        except ValueError:
+            print("Помилка! Введіть ціле число.\n")
+
+
+if __name__ == "__main__":
+    main()
